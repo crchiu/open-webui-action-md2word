@@ -1,0 +1,16 @@
+version: "3.9"
+
+services:
+  md2word:
+    build: .
+    container_name: action-md2word
+    restart: unless-stopped
+    ports:
+      - "8899:8899"
+    environment:
+      - TZ=Asia/Taipei
+    volumes:
+      # 放 Google Cloud Storage service account JSON
+      - ./sstc-aiteam-b452cac8da8e.json:/secrets/service-account.json:ro
+      # 如果你需要 Pandoc reference.docx
+      - ./pandoc_code:/pandoc_code:ro
